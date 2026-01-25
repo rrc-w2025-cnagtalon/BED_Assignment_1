@@ -2,7 +2,7 @@ import { calculatePortfolioPerformance } from "../src/portfolio/portfolioPerform
 
 // Test for the function
 describe("calculatePortfolioPerformance", () => {
-    it("should return correct portfolio performance calculation with doing great message", () => {
+    it("should return correct portfolio performance calculation with doing Excellent performance!", () => {
         // Arrange
         const initialInvestment = 10000;
         const currentValue = 16000; 
@@ -16,17 +16,31 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.profitOrLoss).toBe(6000);
     });
 
-    it("should return correct portfolio performance calculation with doing great message", () => {
+    it("should return correct portfolio performance calculation with Excellent performance! message", () => {
         // Arrange
-        const initial = 10000;
-        const current = 13000;
+        const initialInvestment = 10000;
+        const currentValue = 13000;
 
         // Act
-        const result = calculatePortfolioPerformance(initial, current);
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
 
         // Assert
         expect(result.profitOrLoss).toBe(3000);
         expect(result.percentageChange).toBe(30);
         expect(result.performanceSummary).toBe(`Excellent performance! Your investments are doing great.`);
+    });
+
+    it("should return correct portfolio performance calculation with solid gain message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 12999.9;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(2999.9);
+        expect(result.percentageChange).toBeCloseTo(30);
+        expect(result.performanceSummary).toBe(`Solid gain. Keep monitoring your investments.`);
     });
 });
