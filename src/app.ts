@@ -1,5 +1,5 @@
 import express, { Express } from "express";
-import { calculatePortfolioPerformance } from './portfolio/portfolioPerformance';
+import { calculatePortfolioPerformance, Portfolio } from './portfolio/portfolioPerformance';
 
 // Initialize Express application
 const app: Express = express();
@@ -44,8 +44,8 @@ app.get("/api/v1/health", (req, res) => {
  * @returns {object} 400 - Error message if inputs are missing or non-numeric.
  */
 app.get("/api/v1/portfolio/performance", (req, res) => {
-    const initial = parseFloat(req.query.initialInvestment as string);
-    const current = parseFloat(req.query.currentValue as string);
+    const initial: number = parseFloat(req.query.initialInvestment as string);
+    const current: number = parseFloat(req.query.currentValue as string);
 
     // Checks if the params are valid, if not, throw error.
     if (isNaN(initial) || isNaN(current)) {
@@ -54,7 +54,7 @@ app.get("/api/v1/portfolio/performance", (req, res) => {
         });
     }
 
-    const result = calculatePortfolioPerformance(initial, current);
+    const result: Portfolio = calculatePortfolioPerformance(initial, current);
     res.status(200).json(result);
 });
 

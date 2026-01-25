@@ -1,7 +1,7 @@
 /**
  * Represents the structure of a Portfolio object.
  */
-interface Portfolio {
+export interface Portfolio {
     initialInvestment: number,
     currentValue: number,
     profitOrLoss: number,
@@ -16,10 +16,10 @@ interface Portfolio {
  * @returns A Portfolio object that has the calculated statistics.
  */
 export function calculatePortfolioPerformance(initialInvestment: number, currentValue: number): Portfolio {
-    const profitOrLoss = currentValue - initialInvestment;
-    const percentageChange = (profitOrLoss / initialInvestment) * 100;
+    const profitOrLoss: number = currentValue - initialInvestment;
+    const percentageChange:number = (profitOrLoss / initialInvestment) * 100;
 
-    const performanceSummary = (percentageChange >= 30)
+    const performanceSummary: string = (percentageChange >= 30)
     ? `Excellent performance! Your investments are doing great.`
     : (percentageChange >= 10)
         ? `Solid gain. Keep monitoring your investments.`
