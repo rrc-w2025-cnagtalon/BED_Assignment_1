@@ -43,4 +43,46 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.percentageChange).toBeCloseTo(30);
         expect(result.performanceSummary).toBe(`Solid gain. Keep monitoring your investments.`);
     });
+
+    it("should return correct portfolio performance calculation with solid gain message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 11000;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(1000);
+        expect(result.percentageChange).toBeCloseTo(10);
+        expect(result.performanceSummary).toBe(`Solid gain. Keep monitoring your investments.`);
+    });
+
+    it("should return correct portfolio performance calculation with modest gain message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 10999.9;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(999.9);
+        expect(result.percentageChange).toBeCloseTo(10);
+        expect(result.performanceSummary).toBe(`Modest gain. Your portfolio is growing slowly.`);
+    });
+
+    it("should return correct portfolio performance calculation with modest gain message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 10000.1;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(.1);
+        expect(result.percentageChange).toBeCloseTo(0);
+        expect(result.performanceSummary).toBe(`Modest gain. Your portfolio is growing slowly.`);
+    });
 });
