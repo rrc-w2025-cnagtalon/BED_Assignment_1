@@ -19,9 +19,12 @@ interface HealthCheckResponse {
     version: string;
 }
 
-// Using the interface to type your response
+/**
+ * GET /api/v1/health
+ * @description Checks the health of the API.
+ * @returns {HealthCheckResponse} 200 - An object containing the status of the API.
+ */
 app.get("/api/v1/health", (req, res) => {
-    // Create a response object that matches our interface
     const healthData: HealthCheckResponse = {
         status: "OK",
         uptime: process.uptime(),
@@ -32,6 +35,14 @@ app.get("/api/v1/health", (req, res) => {
     res.status(200).json(healthData);
 });
 
+/**
+ * GET /api/v1/portfolio/performance
+ * @description Calculates and gets the performance of a portfolio based on inputs.
+ * @query {string} initialInvestment - The starting amount (must be numeric.
+ * @query {string} currentValue - The current dollar amount (must be numeric).
+ * @returns {Portfolio} 200 - The portfolio summary data.
+ * @returns {object} 400 - Error message if inputs are missing or non-numeric.
+ */
 app.get("/api/v1/portfolio/performance", (req, res) => {
     const initial = parseFloat(req.query.initialInvestment as string);
     const current = parseFloat(req.query.currentValue as string);
