@@ -99,4 +99,33 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.percentageChange).toBeCloseTo(0);
         expect(result.performanceSummary).toBe(`No change. Your portfolio is holding steady.`);
     });
+
+    it("should return correct portfolio performance calculation with minor loss message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 9999.9;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(-0.1);
+        expect(result.percentageChange).toBeCloseTo(0);
+        expect(result.performanceSummary).toBe(`Minor loss. Stay calm and review your options.`);
+    });
+
+    it("should return correct portfolio performance calculation with minor loss message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 9000;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(-1000);
+        expect(result.percentageChange).toBeCloseTo(-10);
+        expect(result.performanceSummary).toBe(`Minor loss. Stay calm and review your options.`);
+    });
+
 });
