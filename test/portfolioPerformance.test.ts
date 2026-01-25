@@ -85,4 +85,18 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.percentageChange).toBeCloseTo(0);
         expect(result.performanceSummary).toBe(`Modest gain. Your portfolio is growing slowly.`);
     });
+
+    it("should return correct portfolio performance calculation with no gain message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 10000;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(0);
+        expect(result.percentageChange).toBeCloseTo(0);
+        expect(result.performanceSummary).toBe(`No change. Your portfolio is holding steady.`);
+    });
 });
