@@ -20,7 +20,7 @@ export function calculatePortfolioPerformance(initialInvestment: number, current
     const percentageChange = (profitOrLoss / initialInvestment) * 100;
 
     const performanceSummary = (percentageChange > 20)
-        ? `The portfolio has gained significantly with a profit of $${profitOrLoss}.`
+        ? `Excellent performance! Your investments are doing great.`
         : `The portfolio has performed poorly.`
 
     return {
