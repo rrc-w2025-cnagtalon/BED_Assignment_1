@@ -152,7 +152,7 @@ describe("API Endpoint Integration Tests", () => {
         const url: string = "/api/v1/portfolio/performance?initialInvestment=1000&currentValue=1500";
 
         // Act
-        const response = await request(app).get(url);
+        const response: request.Response = await request(app).get(url);
 
         // Assert
         const result: Portfolio = response.body;
@@ -166,7 +166,7 @@ describe("API Endpoint Integration Tests", () => {
         const url: string = "/api/v1/portfolio/performance";
 
         // Act
-        const response = await request(app).get(url);
+        const response: request.Response = await request(app).get(url);
 
         // Assert
         expect(response.status).toBe(400);
