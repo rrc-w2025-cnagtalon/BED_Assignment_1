@@ -1,4 +1,6 @@
 import { calculatePortfolioPerformance, Portfolio } from "../src/portfolio/portfolioPerformance";
+import request from "supertest";
+import app from "../src/app";
 
 // Test for the function
 describe("calculatePortfolioPerformance", () => {
@@ -140,5 +142,34 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.profitOrLoss).toBeCloseTo(-1000.1);
         expect(result.percentageChange).toBeCloseTo(-10);
         expect(result.performanceSummary).toBe(`Significant loss. Review your portfolio strategy.`);
+    });
+});
+
+describe("API Endpoint Integration Tests", () => {
+    
+    it("should return 200 and valid calculation for the portfolio performance endpoint", async () => {
+        // Arrange
+        const url: string = "/api/v1/portfolio/performance?initialInvestment=1000&currentValue=1500";
+
+        // Act
+        const response = await request(app).get(url);
+
+        // Assert
+        const result: Portfolio = response.body;
+        expect(response.status).toBe(200);
+        expect(result.percentageChange).toBeCloseTo(50);
+        expect(result.performanceSummary).toBe(`Excellent performance! Your investments are doing great.`);
+    });
+
+    it("should return 400 error when numeric parameters are missing", async () => {
+        // Arrange
+        const url: string = "/api/v1/portfolio/performance";
+
+        // Act
+        const response = await request(app).get(url);
+
+        // Assert
+        expect(response.status).toBe(400);
+        expect(response.body.error).toBeDefined();
     });
 });
