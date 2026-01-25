@@ -128,4 +128,17 @@ describe("calculatePortfolioPerformance", () => {
         expect(result.performanceSummary).toBe(`Minor loss. Stay calm and review your options.`);
     });
 
+    it("should return correct portfolio performance calculation with significant loss message", () => {
+        // Arrange
+        const initialInvestment = 10000;
+        const currentValue = 8999.9;
+
+        // Act
+        const result = calculatePortfolioPerformance(initialInvestment, currentValue);
+
+        // Assert
+        expect(result.profitOrLoss).toBeCloseTo(-1000.1);
+        expect(result.percentageChange).toBeCloseTo(-10);
+        expect(result.performanceSummary).toBe(`Significant loss. Review your portfolio strategy.`);
+    });
 });
